@@ -1,0 +1,52 @@
+@model Blood_Donation_Management.Models.Donor
+
+<h2>Add Donor</h2>
+
+@if(ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+
+<form method="post">
+
+    <label>Full Name</label>
+    <br />
+    <input type="text" name="FullName" />
+    <br /><br />
+
+
+    <label>Blood Group</label>
+    <br />
+    <input type="text" name="BloodGroup" />
+    <br /><br />
+
+
+    <label>Contact Number</label>
+    <br />
+    <input type="text" name="ContactNo" />
+    <br /><br />
+
+
+    <label>City</label>
+    <br />
+    <input type="text" name="City" />
+    <br /><br />
+
+
+    <label>Last Donation Date</label>
+    <br />
+    <input type="date" name="LastDonationDate" />
+    <br /><br />
+
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+
+<br />
+
+<a href="/Donor">Back to List</a>

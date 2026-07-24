@@ -1,0 +1,53 @@
+@model Blood_Donation_Management.Models.Donor
+
+<h2>Delete Donor</h2>
+
+<h3>Are you sure you want to delete this donor?</h3>
+
+@if(ViewBag.Error != null)
+{
+    <p style="color:red">@ViewBag.Error</p>
+}
+
+
+<div>
+
+    <p>
+        <b>Name:</b> @Model.FullName
+    </p>
+
+    <p>
+        <b>Blood Group:</b> @Model.BloodGroup
+    </p>
+
+    <p>
+        <b>Contact:</b> @Model.ContactNo
+    </p>
+
+    <p>
+        <b>City:</b> @Model.City
+    </p>
+
+    <p>
+        <b>Last Donation:</b> @Model.LastDonationDate
+    </p>
+
+</div>
+
+
+<form method="post" action="/Donor/DeleteConfirmed">
+
+    <input type="hidden" name="DonorId" value="@Model.DonorId" />
+
+    <button type="submit">
+        Delete
+    </button>
+
+</form>
+
+
+<br />
+
+<a href="/Donor">
+    Cancel
+</a>

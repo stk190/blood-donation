@@ -1,0 +1,50 @@
+@model Blood_Donation_Management.Models.Donor
+
+<h2>Donor Details</h2>
+
+
+<div>
+
+    <p>
+        <b>Donor ID:</b> @Model.DonorId
+    </p>
+
+
+    <p>
+        <b>Full Name:</b> @Model.FullName
+    </p>
+
+
+    <p>
+        <b>Blood Group:</b> @Model.BloodGroup
+    </p>
+
+
+    <p>
+        <b>Contact Number:</b> @Model.ContactNo
+    </p>
+
+
+    <p>
+        <b>City:</b> @Model.City
+    </p>
+
+
+    <p>
+        <b>Last Donation Date:</b> @Model.LastDonationDate
+    </p>
+
+</div>
+
+
+<br />
+
+<a href="/Donor/Edit/@Model.DonorId">
+    Edit
+</a>
+
+<br />
+
+<a href="/Donor">
+    Back to List
+</a>

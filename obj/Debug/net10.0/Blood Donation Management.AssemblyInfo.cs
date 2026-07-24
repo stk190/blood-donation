@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Blood Donation Management")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+daff158ab15ea5056df7faa9537e798277fb6cca")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cda6b119f27d270048d9712d38b09448c19632d9")]
 [assembly: System.Reflection.AssemblyProductAttribute("Blood Donation Management")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Blood Donation Management")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

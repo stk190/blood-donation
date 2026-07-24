@@ -1,9 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Blood_Donation_Management.Data;
 using Blood_Donation_Management.Models;
@@ -19,22 +14,22 @@ namespace Blood_Donation_Management.Controllers
             _context = context;
         }
 
+
         // GET: Donor
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            return View(await _context.Donors.ToListAsync());
+            var donors = _context.Donors.ToList();
+
+            return View(donors);
         }
 
-        // GET: Donor/Details/5
-        public async Task<IActionResult> Details(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
 
-            var donor = await _context.Donors
-                .FirstOrDefaultAsync(m => m.DonorId == id);
+        // GET: Donor/Details/5
+        public IActionResult Details(int id)
+        {
+            var donor = _context.Donors
+                .FirstOrDefault(d => d.DonorId == id);
+
             if (donor == null)
             {
                 return NotFound();
@@ -42,6 +37,8 @@ namespace Blood_Donation_Management.Controllers
 
             return View(donor);
         }
+
+
 
         // GET: Donor/Create
         public IActionResult Create()
@@ -49,109 +46,159 @@ namespace Blood_Donation_Management.Controllers
             return View();
         }
 
+
+
         // POST: Donor/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("DonorId,FullName,BloodGroup,ContactNo,City,LastDonationDate")] Donor donor)
+        public IActionResult Create(Donor donor)
         {
-            if (ModelState.IsValid)
+
+            // Server-side validation
+
+            if (string.IsNullOrEmpty(donor.FullName))
             {
-                _context.Add(donor);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                ViewBag.Error = "Full Name is required";
+                return View(donor);
             }
-            return View(donor);
+
+
+            if (string.IsNullOrEmpty(donor.BloodGroup))
+            {
+                ViewBag.Error = "Blood Group is required";
+                return View(donor);
+            }
+
+
+            if (string.IsNullOrEmpty(donor.ContactNo))
+            {
+                ViewBag.Error = "Contact Number is required";
+                return View(donor);
+            }
+
+
+            if (string.IsNullOrEmpty(donor.City))
+            {
+                ViewBag.Error = "City is required";
+                return View(donor);
+            }
+
+
+
+            _context.Donors.Add(donor);
+
+            _context.SaveChanges();
+
+
+            return RedirectToAction("Index");
         }
+
+
+
 
         // GET: Donor/Edit/5
-        public async Task<IActionResult> Edit(int? id)
+        public IActionResult Edit(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var donor = _context.Donors.Find(id);
 
-            var donor = await _context.Donors.FindAsync(id);
+
             if (donor == null)
             {
                 return NotFound();
             }
+
+
             return View(donor);
         }
 
-        // POST: Donor/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+
+
+
+        // POST: Donor/Edit
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("DonorId,FullName,BloodGroup,ContactNo,City,LastDonationDate")] Donor donor)
+        public IActionResult Edit(Donor donor)
         {
-            if (id != donor.DonorId)
+
+            if (string.IsNullOrEmpty(donor.FullName))
             {
-                return NotFound();
+                ViewBag.Error = "Full Name is required";
+                return View(donor);
             }
 
-            if (ModelState.IsValid)
+
+            if (string.IsNullOrEmpty(donor.BloodGroup))
             {
-                try
-                {
-                    _context.Update(donor);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!DonorExists(donor.DonorId))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
+                ViewBag.Error = "Blood Group is required";
+                return View(donor);
             }
-            return View(donor);
+
+
+            if (string.IsNullOrEmpty(donor.ContactNo))
+            {
+                ViewBag.Error = "Contact Number is required";
+                return View(donor);
+            }
+
+
+            if (string.IsNullOrEmpty(donor.City))
+            {
+                ViewBag.Error = "City is required";
+                return View(donor);
+            }
+
+
+
+            _context.Donors.Update(donor);
+
+            _context.SaveChanges();
+
+
+            return RedirectToAction("Index");
         }
+
+
+
+
 
         // GET: Donor/Delete/5
-        public async Task<IActionResult> Delete(int? id)
+        public IActionResult Delete(int id)
         {
-            if (id == null)
-            {
-                return NotFound();
-            }
+            var donor = _context.Donors
+                .FirstOrDefault(d => d.DonorId == id);
 
-            var donor = await _context.Donors
-                .FirstOrDefaultAsync(m => m.DonorId == id);
+
             if (donor == null)
             {
                 return NotFound();
             }
 
+
             return View(donor);
         }
 
-        // POST: Donor/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+
+
+
+
+        // POST: Donor/Delete
+        [HttpPost]
+        public IActionResult DeleteConfirmed(int DonorId)
         {
-            var donor = await _context.Donors.FindAsync(id);
+
+            var donor = _context.Donors.Find(DonorId);
+
+
             if (donor != null)
             {
                 _context.Donors.Remove(donor);
+
+                _context.SaveChanges();
             }
 
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+
+            return RedirectToAction("Index");
         }
 
-        private bool DonorExists(int id)
-        {
-            return _context.Donors.Any(e => e.DonorId == id);
-        }
+
+
     }
 }
