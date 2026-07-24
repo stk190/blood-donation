@@ -126,5 +126,37 @@ namespace Blood_Donation_Management.Controllers
 
             return View(donation);
         }
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if(id == null)
+            {
+                return NotFound();
+            }
+
+            var donation = await _context.Donations
+                .Include(d => d.Donor)
+                .FirstOrDefaultAsync(d => d.DonationId == id);
+
+            if(donation == null)
+            {
+                return NotFound();
+            }
+
+            return View(donation);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var donation = await _context.Donations.FindAsync(id);
+
+            if(donation != null)
+            {
+                _context.Donations.Remove(donation);
+                await _context.SaveChangesAsync();
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

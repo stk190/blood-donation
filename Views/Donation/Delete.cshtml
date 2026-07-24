@@ -1,0 +1,45 @@
+@model Blood_Donation_Management.Models.Donation
+
+<h2>Delete Donation</h2>
+
+<p>
+    Are you sure you want to delete this donation?
+</p>
+
+
+<p>
+    Donor:
+    @Model.Donor.FullName
+</p>
+
+
+<p>
+    Date:
+    @Model.DonationDate
+</p>
+
+
+<p>
+    Volume:
+    @Model.VolumeMl ml
+</p>
+
+
+<p>
+    Camp:
+    @Model.CampName
+</p>
+
+
+<form method="post">
+
+    <button type="submit">
+        Delete
+    </button>
+
+</form>
+
+
+<a href="/Donation">
+    Cancel
+</a>
