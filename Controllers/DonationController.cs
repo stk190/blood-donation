@@ -81,5 +81,50 @@ namespace Blood_Donation_Management.Controllers
 
             return View(donation);
         }
+
+        //edit
+        public async Task<IActionResult> Edit(int? id)
+        {
+            if(id == null)
+            {
+                return NotFound();
+            }
+
+            var donation = await _context.Donations.FindAsync(id);
+
+            if(donation == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.Donors = _context.Donors.ToList();
+
+            return View(donation);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(int id, Donation donation)
+        {
+            ModelState.Remove("Donor");
+
+            if(id != donation.DonationId)
+            {
+                return NotFound();
+            }
+
+
+            if(ModelState.IsValid)
+            {
+                _context.Update(donation);
+                await _context.SaveChangesAsync();
+
+                return RedirectToAction(nameof(Index));
+            }
+
+
+            ViewBag.Donors = _context.Donors.ToList();
+
+            return View(donation);
+        }
     }
 }

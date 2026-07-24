@@ -1,0 +1,80 @@
+@model Blood_Donation_Management.Models.Donation
+
+<h2>Edit Donation</h2>
+
+
+<form method="post">
+
+    <input type="hidden" name="DonationId" value="@Model.DonationId" />
+
+
+    <label>Donor</label>
+    <br />
+
+    <select name="DonorId">
+
+        @foreach(var donor in ViewBag.Donors)
+        {
+            if(donor.DonorId == Model.DonorId)
+            {
+                <option value="@donor.DonorId" selected>
+                    @donor.FullName (@donor.BloodGroup)
+                </option>
+            }
+            else
+            {
+                <option value="@donor.DonorId">
+                    @donor.FullName (@donor.BloodGroup)
+                </option>
+            }
+        }
+
+    </select>
+
+
+    <br /><br />
+
+
+    <label>Donation Date</label>
+    <br />
+
+    <input type="date"
+           name="DonationDate"
+           value="@Model.DonationDate.ToString("yyyy-MM-dd")" />
+
+
+    <br /><br />
+
+
+    <label>Volume (ml)</label>
+    <br />
+
+    <input type="number"
+           name="VolumeMl"
+           value="@Model.VolumeMl" />
+
+
+    <br /><br />
+
+
+    <label>Camp Name</label>
+    <br />
+
+    <input type="text"
+           name="CampName"
+           value="@Model.CampName" />
+
+
+    <br /><br />
+
+
+    <button type="submit">
+        Update
+    </button>
+
+</form>
+
+
+<a href="/Donation">
+    Back
+</a>
