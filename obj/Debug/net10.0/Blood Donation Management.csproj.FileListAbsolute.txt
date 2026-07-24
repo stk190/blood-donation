@@ -336,3 +336,4 @@
 /Users/alrazishatak/Desktop/summer26/dotnet/mid/labtask2/Blood Donation Management/obj/Debug/net10.0/Blood Donation Management.pdb
 /Users/alrazishatak/Desktop/summer26/dotnet/mid/labtask2/Blood Donation Management/obj/Debug/net10.0/Blood Donation Management.genruntimeconfig.cache
 /Users/alrazishatak/Desktop/summer26/dotnet/mid/labtask2/Blood Donation Management/obj/Debug/net10.0/ref/Blood Donation Management.dll
+/Users/alrazishatak/Desktop/summer26/dotnet/mid/labtask2/Blood Donation Management/obj/Debug/net10.0/Blood Donation Management.sourcelink.json
