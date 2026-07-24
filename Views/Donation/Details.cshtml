@@ -1,0 +1,33 @@
+@model Blood_Donation_Management.Models.Donation
+
+<h2>Donation Details</h2>
+
+<p>
+    Donor Name:
+    @Model.Donor.FullName
+</p>
+
+<p>
+    Blood Group:
+    @Model.Donor.BloodGroup
+</p>
+
+<p>
+    Donation Date:
+    @Model.DonationDate
+</p>
+
+<p>
+    Volume:
+    @Model.VolumeMl ml
+</p>
+
+<p>
+    Camp Name:
+    @Model.CampName
+</p>
+
+
+<a href="/Donation">
+    Back
+</a>

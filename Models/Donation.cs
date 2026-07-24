@@ -10,7 +10,6 @@ public partial class Donation
     public int DonorId { get; set; }
 
     public DateOnly DonationDate { get; set; }
-
     public int VolumeMl { get; set; }
 
     public string CampName { get; set; } = null!;

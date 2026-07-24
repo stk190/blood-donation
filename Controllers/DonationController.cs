@@ -38,6 +38,8 @@ namespace Blood_Donation_Management.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(Donation donation)
         {
+            ModelState.Remove("Donor");
+
             if(ModelState.IsValid)
             {
                 _context.Donations.Add(donation);
@@ -46,7 +48,37 @@ namespace Blood_Donation_Management.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
+
+            foreach(var error in ModelState.Values)
+            {
+                foreach(var e in error.Errors)
+                {
+                    Console.WriteLine(e.ErrorMessage);
+                }
+            }
+
+
             ViewBag.Donors = _context.Donors.ToList();
+
+            return View(donation);
+        }
+
+        public async Task<IActionResult> Details(int? id)
+        {
+            if(id == null)
+            {
+                return NotFound();
+            }
+
+            var donation = await _context.Donations
+                .Include(d => d.Donor)
+                .FirstOrDefaultAsync(d => d.DonationId == id);
+
+            if(donation == null)
+            {
+                return NotFound();
+            }
+
             return View(donation);
         }
     }
