@@ -1,0 +1,34 @@
+@model IEnumerable<Blood_Donation_Management.Models.Donor>
+
+<h2>Donor List</h2>
+
+<a href="/Donor/Create">Add New Donor</a>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Blood Group</th>
+        <th>Contact</th>
+        <th>City</th>
+        <th>Last Donation</th>
+        <th>Action</th>
+    </tr>
+
+@foreach(var donor in Model)
+{
+    <tr>
+        <td>@donor.FullName</td>
+        <td>@donor.BloodGroup</td>
+        <td>@donor.ContactNo</td>
+        <td>@donor.City</td>
+        <td>@donor.LastDonationDate</td>
+
+        <td>
+            <a href="/Donor/Edit/@donor.DonorId">Edit</a>
+            |
+            <a href="/Donor/Delete/@donor.DonorId">Delete</a>
+        </td>
+    </tr>
+}
+
+</table>
