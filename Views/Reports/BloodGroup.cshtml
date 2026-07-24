@@ -1,0 +1,70 @@
+@model IEnumerable<Blood_Donation_Management.Models.Donor>
+
+<h2>Filter Donors By Blood Group</h2>
+
+<form method="get">
+
+    <label>Blood Group</label>
+
+    <select name="group">
+
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+
+    </select>
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+
+<br />
+
+@if(ViewBag.Group != null)
+{
+    <h3>
+        Showing donors with blood group: @ViewBag.Group
+    </h3>
+}
+
+
+<table border="1">
+
+<tr>
+    <th>Name</th>
+    <th>Blood Group</th>
+    <th>Contact</th>
+    <th>City</th>
+</tr>
+
+
+@foreach(var donor in Model)
+{
+    <tr>
+        <td>
+            @donor.FullName
+        </td>
+
+        <td>
+            @donor.BloodGroup
+        </td>
+
+        <td>
+            @donor.ContactNo
+        </td>
+
+        <td>
+            @donor.City
+        </td>
+    </tr>
+}
+
+</table>

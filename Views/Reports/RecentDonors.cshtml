@@ -1,0 +1,46 @@
+@model IEnumerable<Blood_Donation_Management.Models.Donor>
+
+<h2>Recent Donors</h2>
+
+<p>
+    Sorted by latest donation date first
+</p>
+
+
+<table border="1">
+
+<tr>
+    <th>Name</th>
+    <th>Blood Group</th>
+    <th>City</th>
+    <th>Last Donation Date</th>
+</tr>
+
+
+@foreach(var donor in Model)
+{
+    <tr>
+
+        <td>
+            @donor.FullName
+        </td>
+
+
+        <td>
+            @donor.BloodGroup
+        </td>
+
+
+        <td>
+            @donor.City
+        </td>
+
+
+        <td>
+            @donor.LastDonationDate
+        </td>
+
+    </tr>
+}
+
+</table>
