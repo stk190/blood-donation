@@ -1,0 +1,60 @@
+@model Blood_Donation_Management.Models.Donation
+
+<h2>Add Donation</h2>
+
+
+<form method="post">
+
+    <label>Donor</label>
+    <br />
+
+    <select name="DonorId">
+
+        @foreach(var donor in ViewBag.Donors)
+        {
+            <option value="@donor.DonorId">
+                @donor.FullName (@donor.BloodGroup)
+            </option>
+        }
+
+    </select>
+
+    <br /><br />
+
+
+    <label>Donation Date</label>
+    <br />
+
+    <input type="date" name="DonationDate" />
+
+    <br /><br />
+
+
+    <label>Volume (ml)</label>
+    <br />
+
+    <input type="number" name="VolumeMl" />
+
+    <br /><br />
+
+
+    <label>Camp Name</label>
+    <br />
+
+    <input type="text" name="CampName" />
+
+    <br /><br />
+
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+
+<br />
+
+<a href="/Donation">
+    Back
+</a>
